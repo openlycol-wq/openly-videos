@@ -27,6 +27,6 @@ GR='<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence t
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1080,'height':1350})
     for i,(col,w,body) in enumerate(S,1):
-        open('/tmp/s.html','w').write(f'<meta charset="utf-8"><style>{CSS}</style><body style="color:{col}">{w}<div class="c">{body}</div>{LOGO}<div class="n">Cifras de ejemplo</div>{GR}</body>')
+        open('/tmp/s.html','w').write(f'<meta charset="utf-8"><style>{CSS}</style><body style="color:{col}">{w}<div class="c">{body}</div>{LOGO}{GR}</body>')
         pg.goto('file:///tmp/s.html'); pg.evaluate('document.fonts.ready'); pg.screenshot(path=f'{i:02d}.jpg',type='jpeg',quality=93)
     b.close()
