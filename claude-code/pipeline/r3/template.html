@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:"Inter";src:url(assets/inter-latin-700-normal.woff2) format("woff2");font-weight:700;}
+@font-face{font-family:"Inter";src:url(assets/inter-latin-900-normal.woff2) format("woff2");font-weight:900;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0D12}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Inter",sans-serif;color:#fff;background:#0A0D12}
+#anim{position:absolute;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.bgg{position:absolute;left:-600px;top:-600px;width:2280px;height:3120px;background:radial-gradient(ellipse at 50% 52%,rgba(255,190,90,.30),transparent 42%),linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px) 0 0/90px 90px,radial-gradient(ellipse at 50% 95%,rgba(47,107,255,.35),transparent 55%)}
+#floor{position:absolute;left:260px;top:1290px;width:480px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 70%)}
+#bur{position:absolute;left:0;top:0;width:560px;height:504px}
+#bur svg{width:560px;height:504px;overflow:visible}
+#ar{position:absolute;left:90px;top:540px;width:900px;height:900px;border-radius:44px;overflow:hidden;opacity:0;box-shadow:0 24px 70px rgba(0,0,0,.6);border:6px solid #fff}
+#ar .wall{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(#d9d2c4,#c4bba9)}
+#ar .tab{position:absolute;left:-40px;right:-40px;top:560px;height:400px;background:linear-gradient(#a97545,#7c4f2a)}
+.cor{position:absolute;width:90px;height:90px;border:10px solid #fff;opacity:0}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;background:#fff;color:#0A0D12;font-weight:900;font-size:40px;padding:14px 30px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;white-space:nowrap}
+.ln{position:absolute;background:#FFB020;opacity:0}
+.tagx{position:absolute;left:0;right:0;text-align:center;opacity:0;z-index:7}
+.tagx span{display:inline-block;background:rgba(10,13,18,.85);border:3px solid #FFB020;color:#FFB020;font-weight:900;font-size:30px;letter-spacing:2px;padding:12px 26px;border-radius:999px}
+#subs{position:absolute;left:0;right:0;top:262px;height:200px;z-index:20;text-align:center}
+.sb{position:absolute;left:50px;right:50px;top:0;font-size:76px;font-weight:900;line-height:1.1;letter-spacing:-2px;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.sb b{background:#FFB020;color:#2a1600;padding:0 16px;border-radius:18px;text-shadow:none;display:inline-block}
+#ov{position:absolute;inset:0;background:rgba(7,9,13,.82);backdrop-filter:blur(14px);opacity:0;z-index:10}
+.sc{position:absolute;inset:0;z-index:12;opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-4px}
+.gt{background:linear-gradient(135deg,#2F6BFF,#19D3C5);-webkit-background-clip:text;color:transparent}
+#win{position:absolute;inset:0;background:#0A0D12;z-index:30;opacity:1}
+#hand{position:absolute;left:0;top:0;opacity:0;z-index:6}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__MAIN__" data-width="1080" data-height="1920">
+<div id="anim" class="clip" data-start="0" data-duration="__MAIN__" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+<div id="world"><div class="bgg"></div>
+<div class="tagx" id="tg0" style="top:470px"><span>DEMO DE EJEMPLO · PLATO EN 3D</span></div>
+<div id="ar"><div class="wall"></div><div class="tab"></div>
+ <div class="cor" id="k1" style="left:50px;top:50px;border-right:0;border-bottom:0"></div><div class="cor" id="k2" style="right:50px;top:50px;border-left:0;border-bottom:0"></div><div class="cor" id="k3" style="left:50px;bottom:50px;border-right:0;border-top:0"></div><div class="cor" id="k4" style="right:50px;bottom:50px;border-left:0;border-top:0"></div>
+ <div class="chip" id="cAR" style="left:50%;margin-left:-250px;top:40px;font-size:34px;padding:10px 26px;opacity:0">{{i:camera:38:#2F6BFF}}Cámara · realidad aumentada</div></div>
+<div id="floor"></div>
+<div id="bur"><svg viewBox="0 0 400 360">
+ <g id="gB"><path d="M40 262 Q40 335 100 338 H300 Q360 335 360 262 Z" fill="#d9923b"/><path d="M60 300 Q200 322 340 300" stroke="#c07b28" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+ <g id="gP"><rect x="28" y="222" width="344" height="52" rx="26" fill="#e0a043"/><g fill="#c98a30"><circle cx="70" cy="240" r="6"/><circle cx="120" cy="256" r="5"/><circle cx="170" cy="238" r="6"/><circle cx="230" cy="254" r="5"/><circle cx="285" cy="240" r="6"/><circle cx="335" cy="256" r="5"/></g></g>
+ <g id="gC"><path d="M34 214 H366 L338 256 L304 218 L252 268 L214 218 L122 250 L90 218Z" fill="#ffcf33"/></g>
+ <g id="gL"><path d="M22 206 Q48 172 78 200 Q108 172 138 200 Q168 172 198 200 Q228 172 258 200 Q288 172 318 200 Q348 172 378 206 V224 H22Z" fill="#4ec26a"/></g>
+ <g id="gT"><path d="M38 196 Q38 58 200 52 Q362 58 362 196 Z" fill="#e8a042"/><ellipse cx="150" cy="104" rx="70" ry="22" fill="#f3b865" opacity=".55"/><g id="sds" fill="#fff3cf"><ellipse class="sd" cx="120" cy="120" rx="11" ry="6" transform="rotate(-20 120 120)"/><ellipse class="sd" cx="180" cy="90" rx="11" ry="6"/><ellipse class="sd" cx="240" cy="110" rx="11" ry="6" transform="rotate(20 240 110)"/><ellipse class="sd" cx="290" cy="140" rx="11" ry="6" transform="rotate(35 290 140)"/><ellipse class="sd" cx="150" cy="156" rx="11" ry="6" transform="rotate(-10 150 156)"/><ellipse class="sd" cx="215" cy="150" rx="11" ry="6"/><ellipse class="sd" cx="90" cy="165" rx="11" ry="6" transform="rotate(-35 90 165)"/></g></g>
+</svg></div>
+<div id="hand">{{i:hand:90:#ffffff}}</div>
+<div class="ln" id="lw" style="left:220px;top:1355px;width:640px;height:8px;border-radius:4px"></div>
+<div class="ln" id="lh" style="left:940px;top:740px;width:8px;height:560px;border-radius:4px"></div>
+<div class="chip" id="cW" style="left:380px;top:1385px">{{i:ruler:44:#2F6BFF}}11 cm ancho</div>
+<div class="chip" id="cH" style="left:700px;top:1070px;padding:14px 22px">{{i:move-vertical:44:#2F6BFF}}10 cm alto</div>
+<div class="chip" id="cG" style="left:110px;top:1070px">{{i:scale:44:#16a34a}}250 g</div>
+<div class="chip" id="g1" style="left:560px;top:640px;background:#FFB020">Pan de ajonjolí</div>
+<div class="chip" id="g2" style="left:90px;top:800px;background:#4ec26a;color:#06210f">Lechuga</div>
+<div class="chip" id="g3" style="left:640px;top:950px;background:#ffcf33;color:#2a1c00">Queso</div>
+<div class="chip" id="g4" style="left:90px;top:1110px;background:#e0a043;color:#2a1700">Pollo</div>
+<div class="chip" id="g5" style="left:640px;top:1280px;background:#d9923b;color:#2a1700">Pan</div>
+<div class="chip" id="cSm" style="left:200px;top:1360px;font-size:34px">{{i:smartphone:40:#16a34a}}Celulares compatibles</div>
+</div>
+<div id="subs"></div>
+<div id="ov"></div>
+<div class="sc" id="sCta">
+ <svg id="logo" viewBox="0 0 200 200" style="position:absolute;left:390px;top:470px;width:300px;height:300px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#19D3C5"/></linearGradient></defs><path d="M100 12 L176 56 L176 144 L100 188 L24 144 L24 56Z" fill="url(#lg)"/><circle cx="100" cy="100" r="42" fill="none" stroke="#fff" stroke-width="16"/></svg>
+ <div class="big" id="bn" style="top:780px;font-size:100px">Openly</div>
+ <div class="tagx" id="tg9" style="top:930px;opacity:1"><span>DEMO DE EJEMPLO</span></div>
+ <div class="big gt" id="cw" style="top:985px;font-size:190px">3D</div>
+ <div style="position:absolute;left:70px;right:70px;top:1250px;background:#fff;border-radius:44px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#0A0D12">
+  <div style="display:flex;gap:24px;align-items:center"><div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#2F6BFF,#19D3C5)"></div><div style="font-size:34px;font-weight:900">tu_restaurante <span style="font-weight:700;color:#667">· ahora</span></div></div>
+  <div id="cm" style="font-size:64px;font-weight:900;margin:16px 0 4px;min-height:80px"></div>
+  <div style="display:flex;justify-content:flex-end;font-size:32px"><span id="hrt" style="opacity:0">{{i:heart:60:#ef4444}}</span></div></div></div>
+<div id="win"></div>
+<script>
+const T=__T__,MAIN=__MAIN__,SUBS=__SUBS__;
+const tl=gsap.timeline({paused:true});
+const sbx=document.querySelector("#subs");SUBS.forEach((c,i)=>{const d=document.createElement("div");d.className="sb";d.id="sb"+i;d.innerHTML=c.w.map((w,j)=>j===c.k?"<b>"+w+"</b>":w).join(" ");sbx.appendChild(d);tl.fromTo(d,{opacity:0},{opacity:1,duration:.06,immediateRender:false},c.s);tl.fromTo(d,{opacity:1},{opacity:0,duration:.06,immediateRender:false},c.e-.02);});
+gsap.set("#world",{transformOrigin:"0px 0px",x:0,y:0,scale:1});
+gsap.set("#bur",{x:260,y:760,scale:1.15,transformOrigin:"50% 50%"});
+gsap.set(["#gB","#gP","#gC","#gL","#gT"],{y:0});
+tl.fromTo("#win",{opacity:1},{opacity:0,duration:.6},0);
+// F0 gancho: el plato entra girando
+tl.fromTo("#bur",{y:1700,rotation:-25,scale:.7},{y:760,rotation:0,scale:1.15,duration:.9,ease:"back.out(1.5)",immediateRender:false},.3);
+tl.fromTo("#floor",{opacity:0},{opacity:1,duration:.5},.9);
+tl.fromTo("#tg0",{opacity:0,y:-20},{opacity:1,y:0,duration:.5,ease:"back.out(1.6)",immediateRender:false},.6);
+tl.to("#bur",{y:742,duration:1.2,yoyo:true,repeat:2*Math.floor((T[4]-1.5)/2.4)-1,ease:"sine.inOut"},1.2);
+// F1 gírala con el dedo
+const a1=T[1];
+tl.fromTo("#hand",{opacity:0,x:760,y:1050},{opacity:1,x:700,y:1000,duration:.4,immediateRender:false},a1+.3);
+tl.to("#hand",{x:380,duration:.9,ease:"power1.inOut"},a1+.7);tl.to("#hand",{x:700,duration:.9,ease:"power1.inOut"},a1+1.6);tl.to("#hand",{x:380,duration:.9,ease:"power1.inOut"},a1+2.5);
+for(let k=0;k<3;k++){const b=a1+.7+k*.9;tl.to("#bur",{scaleX:.86,duration:.45,ease:"sine.inOut",yoyo:true,repeat:1},b);tl.to("#sds",{x:k%2?-30:30,duration:.45,ease:"sine.inOut",yoyo:true,repeat:1},b);}
+tl.to("#hand",{opacity:0,duration:.3},T[2]-.2);
+// F2 medidas
+tl.fromTo("#lw",{opacity:0,scaleX:0,transformOrigin:"0 50%"},{opacity:1,scaleX:1,duration:.5,immediateRender:false},T[2]+.3);
+tl.fromTo("#cW",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},T[2]+.7);
+tl.fromTo("#lh",{opacity:0,scaleY:0,transformOrigin:"50% 0"},{opacity:1,scaleY:1,duration:.5,immediateRender:false},T[2]+1.2);
+tl.fromTo("#cH",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},T[2]+1.6);
+tl.fromTo("#cG",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},T[2]+2.1);
+// F3 ingredientes: capas se separan
+tl.to(["#lw","#lh","#cW","#cH","#cG"],{opacity:0,duration:.3},T[3]-.1);
+const lay=[["#gT",-70],["#gL",-35],["#gC",0],["#gP",35],["#gB",70]];
+lay.forEach(([id,y])=>tl.to(id,{y:y,duration:.6,ease:"power2.out"},T[3]+.1));
+const nm=T[4]-T[3];const st=[.5,1.0,1.5,2.0,2.5].map(x=>x*Math.min(1,nm/3.1));
+["#g1","#g2","#g3","#g4","#g5"].forEach((id,i)=>tl.fromTo(id,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},T[3]+.3+st[i]));
+// F4 AR
+tl.to(["#g1","#g2","#g3","#g4","#g5"],{opacity:0,duration:.3},T[4]-.15);
+lay.forEach(([id,y])=>tl.to(id,{y:0,duration:.5,ease:"power2.inOut"},T[4]-.15));
+tl.to("#floor",{opacity:0,duration:.3},T[4]);
+tl.to("#ar",{opacity:1,duration:.5},T[4]+.1);
+tl.to("#bur",{x:340,y:880,scale:.58,duration:.9,ease:"power3.inOut"},T[4]+.4);
+["#k1","#k2","#k3","#k4"].forEach((k,i)=>{tl.fromTo(k,{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false,transformOrigin:"50% 50%"},T[4]+.6+i*.1);});
+tl.fromTo("#cAR",{opacity:0,y:-20},{opacity:1,y:0,duration:.4,immediateRender:false},T[4]+1.0);
+// F5 demo y compatibles
+tl.fromTo("#cSm",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},T[5]+.9);
+tl.to("#bur",{y:870,duration:.8,yoyo:true,repeat:5,ease:"sine.inOut"},T[5]+.2);
+// F6 cierre
+tl.to("#ov",{opacity:1,duration:.6},T[6]);
+tl.set("#sCta",{opacity:1},T[6]+.2);
+tl.fromTo("#logo",{scale:0,rotation:-120,transformOrigin:"50% 50%"},{scale:1,rotation:0,duration:.8,ease:"back.out(1.8)",immediateRender:false},T[6]+.3);
+tl.fromTo("#bn",{y:60,opacity:0},{y:0,opacity:1,duration:.5,immediateRender:false},T[6]+.8);
+tl.fromTo("#tg9",{opacity:0},{opacity:1,duration:.4,immediateRender:false},T[6]+1.1);
+tl.fromTo("#cw",{scale:.3,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.6,ease:"back.out(2)",immediateRender:false},T[6]+1.3);
+"3D".split("").forEach((c,k)=>tl.set("#cm",{innerText:"3D".slice(0,k+1)},T[6]+2.2+k*.18));
+tl.fromTo("#hrt",{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(3)",immediateRender:false},T[6]+2.9);
+tl.to("#logo",{y:-10,duration:.9,yoyo:true,repeat:4,ease:"sine.inOut"},T[6]+1.2);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></div></div></body></html>

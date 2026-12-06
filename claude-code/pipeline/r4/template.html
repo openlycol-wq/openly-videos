@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><script src="assets/three-bundle.js"></script><script src="assets/mesh.js"></script><style>
+@font-face{font-family:"Inter";src:url(assets/inter-latin-700-normal.woff2) format("woff2");font-weight:700;}
+@font-face{font-family:"Inter";src:url(assets/inter-latin-900-normal.woff2) format("woff2");font-weight:900;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04060a}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Inter",sans-serif;color:#fff;background:#04060a}
+#anim{position:absolute;inset:0;overflow:hidden}
+.bgg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(25,211,197,.28),transparent 50%),linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px) 0 0/90px 90px}
+#arbg{position:absolute;inset:0;opacity:0;background:linear-gradient(#222833 0,#2c3340 47%,#4a3a2c 47.2%,#2d231a 100%)}
+#arbg:after{content:'';position:absolute;left:0;right:0;top:47%;bottom:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 140px)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+.cor{position:absolute;width:100px;height:100px;border:10px solid #fff;opacity:0;z-index:4}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;background:#fff;color:#0A0D12;font-weight:900;font-size:38px;padding:14px 30px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;white-space:nowrap;z-index:6}
+#foto{position:absolute;left:100px;top:700px;width:880px;height:430px;border-radius:34px;overflow:hidden;opacity:0;z-index:3;box-shadow:0 30px 80px rgba(0,0,0,.7);border:6px solid #fff}
+#foto img{width:100%;height:100%;object-fit:cover;display:block}
+#scan{position:absolute;left:0;right:0;top:0;height:8px;background:#19D3C5;box-shadow:0 0 50px 18px rgba(25,211,197,.75);opacity:0}
+#subs{position:absolute;left:0;right:0;top:262px;height:200px;z-index:20;text-align:center}
+.sb{position:absolute;left:50px;right:50px;top:0;font-size:76px;font-weight:900;line-height:1.1;letter-spacing:-2px;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.sb b{background:#FFB020;color:#2a1600;padding:0 16px;border-radius:18px;text-shadow:none;display:inline-block}
+#ov{position:absolute;inset:0;background:rgba(5,7,11,.86);backdrop-filter:blur(14px);opacity:0;z-index:10}
+.sc{position:absolute;inset:0;z-index:12;opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-4px}
+.gt{background:linear-gradient(135deg,#2F6BFF,#19D3C5);-webkit-background-clip:text;color:transparent}
+#win{position:absolute;inset:0;background:#04060a;z-index:30;opacity:1}
+#hand{position:absolute;left:0;top:0;opacity:0;z-index:7}
+#per{position:absolute;left:60px;top:985px;width:330px;height:519px;opacity:0;z-index:5}
+.sp{position:absolute;opacity:0;z-index:6}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__MAIN__" data-width="1080" data-height="1920">
+<div id="anim" class="clip" data-start="0" data-duration="__MAIN__" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+<div class="bgg"></div><div id="arbg"></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="foto"><img src="assets/foto.jpg" alt=""><div id="scan"></div></div>
+<div class="chip" id="cFoto" style="left:50%;margin-left:-190px;top:1180px">{{i:image:42:#2F6BFF}}1 foto del zapato</div>
+<div class="chip" id="cBuild" style="left:50%;margin-left:-250px;top:1330px;font-size:40px">{{i:box:44:#19b8aa}}Construyendo 3D · <span id="pct">0%</span></div>
+<div class="chip" id="d1" style="left:80px;top:1250px;background:#FFB020">Suela translúcida</div>
+<div class="chip" id="d2" style="left:420px;top:1250px;background:#fff">Detalle espejo</div>
+<div class="chip" id="d3" style="left:160px;top:1250px;background:#19D3C5;color:#04302c">Malla texturizada</div>
+<div class="cor" id="k1" style="left:60px;top:500px;border-right:0;border-bottom:0"></div><div class="cor" id="k2" style="right:60px;top:500px;border-left:0;border-bottom:0"></div><div class="cor" id="k3" style="left:60px;top:1430px;border-right:0;border-top:0"></div><div class="cor" id="k4" style="right:60px;top:1430px;border-left:0;border-top:0"></div>
+<div class="chip" id="cAR" style="left:50%;margin-left:-270px;top:540px;font-size:34px;padding:10px 26px">{{i:camera:38:#2F6BFF}}Cámara · realidad aumentada</div>
+<div class="chip" id="cReal" style="left:50%;margin-left:-190px;top:1180px">{{i:ruler:42:#16a34a}}A tamaño real</div>
+<div id="hand">{{i:hand:100:#ffffff}}</div>
+<svg id="per" viewBox="0 0 210 330"><g id="pB"><rect x="45" y="150" width="120" height="180" rx="46" fill="#8e5bd9"/><g id="pArm" ><rect x="150" y="150" width="26" height="110" rx="13" fill="#8e5bd9"/><rect x="142" y="110" width="40" height="66" rx="10" fill="#111"/></g><circle cx="105" cy="100" r="58" fill="#f1c9a5"/><path d="M47 98 A58 58 0 0 1 163 98 Q130 62 105 64 Q70 62 47 98Z" fill="#5b2a86"/><g id="pE"><ellipse id="pe1" cx="85" cy="104" rx="8" ry="10" fill="#17181c"/><ellipse id="pe2" cx="125" cy="104" rx="8" ry="10" fill="#17181c"/></g><ellipse id="pM" cx="105" cy="136" rx="8" ry="3" fill="#17181c"/></g></svg>
+<svg class="sp" id="s1" width="70" height="70" viewBox="-20 -20 40 40" style="left:260px;top:700px"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="#FFD84D"/></svg>
+<svg class="sp" id="s2" width="60" height="60" viewBox="-20 -20 40 40" style="left:780px;top:640px"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="#19D3C5"/></svg>
+<svg class="sp" id="s3" width="80" height="80" viewBox="-20 -20 40 40" style="left:860px;top:880px"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="#FFD84D"/></svg>
+<svg class="sp" id="s4" width="56" height="56" viewBox="-20 -20 40 40" style="left:140px;top:860px"><path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="#fff"/></svg>
+<div id="subs"></div>
+<div id="ov"></div>
+<div class="sc" id="sCta">
+ <svg id="logo" viewBox="0 0 200 200" style="position:absolute;left:390px;top:470px;width:300px;height:300px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#19D3C5"/></linearGradient></defs><path d="M100 12 L176 56 L176 144 L100 188 L24 144 L24 56Z" fill="url(#lg)"/><circle cx="100" cy="100" r="42" fill="none" stroke="#fff" stroke-width="16"/></svg>
+ <div class="big" id="bn" style="top:780px;font-size:100px">Openly</div>
+ <div style="position:absolute;left:0;right:0;top:930px;text-align:center"><span style="display:inline-block;background:rgba(10,13,18,.85);border:3px solid #19D3C5;color:#19D3C5;font-weight:900;font-size:32px;letter-spacing:2px;padding:12px 26px;border-radius:999px">TU PRODUCTO · EN 3D · DESDE UNA FOTO</span></div>
+ <div class="big gt" id="cw" style="top:1000px;font-size:170px">ZAPATOS</div>
+ <div style="position:absolute;left:70px;right:70px;top:1250px;background:#fff;border-radius:44px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#0A0D12">
+  <div style="display:flex;gap:24px;align-items:center"><div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#2F6BFF,#19D3C5)"></div><div style="font-size:34px;font-weight:900">tu_zapateria <span style="font-weight:700;color:#667">· ahora</span></div></div>
+  <div id="cm" style="font-size:64px;font-weight:900;margin:16px 0 4px;min-height:80px"></div>
+  <div style="display:flex;justify-content:flex-end;font-size:32px"><span id="hrt" style="opacity:0">{{i:heart:60:#ef4444}}</span></div></div></div>
+<div id="win"></div>
+<script>
+const T=__T__,MAIN=__MAIN__,SUBS=__SUBS__;
+const tl=gsap.timeline({paused:true});
+const THREE=window.THREE;
+// ---------- escena 3D
+const dec=(b,C)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new C(u.buffer)};
+const geo=new THREE.BufferGeometry();
+geo.setAttribute("position",new THREE.BufferAttribute(dec(MESH.p,Float32Array),3));
+geo.setAttribute("uv",new THREE.BufferAttribute(dec(MESH.u,Float32Array),2));
+geo.setIndex(new THREE.BufferAttribute(dec(MESH.i,Uint32Array),1));
+geo.computeVertexNormals();
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(24,1080/1920,0.02,20);
+const tex=new THREE.Texture();tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+const mat=new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0xffffff,emissiveIntensity:.5,roughness:.55,metalness:0,side:THREE.DoubleSide,transparent:true});
+const mesh=new THREE.Mesh(geo,mat);mesh.position.y=-0.0657;
+const wmat=new THREE.MeshBasicMaterial({color:0x19D3C5,wireframe:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const wire=new THREE.Mesh(geo,wmat);wire.position.y=-0.0657;
+const grp=new THREE.Group();grp.add(mesh);grp.add(wire);scene.add(grp);
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x223044,1.0));
+const key=new THREE.DirectionalLight(0xffd9a8,1.6);key.position.set(1.2,2,1.5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x59e6ff,1.8);rim.position.set(-1.5,1,-1.5);scene.add(rim);
+// sombra de contacto
+const sc=document.createElement("canvas");sc.width=sc.height=256;const sx=sc.getContext("2d");const gr=sx.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,"rgba(0,0,0,.85)");gr.addColorStop(.6,"rgba(0,0,0,.35)");gr.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=gr;sx.fillRect(0,0,256,256);
+const shT=new THREE.CanvasTexture(sc);const shM=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:shT,transparent:true,opacity:0,depthWrite:false}));shM.rotation.x=-Math.PI/2;shM.position.y=.0008;shM.scale.set(1.15,1,.5);scene.add(shM);
+// piso con puntos (detección de plano)
+const fc=document.createElement("canvas");fc.width=fc.height=512;const fx=fc.getContext("2d");
+for(let i=0;i<20;i++)for(let j=0;j<20;j++){const x=12+i*25.6,y=12+j*25.6;const d=Math.hypot(x-256,y-256)/256;const a=Math.max(0,1-d);fx.fillStyle="rgba(255,255,255,"+(a*a*.9)+")";fx.beginPath();fx.arc(x,y,1.8,0,6.283);fx.fill();}
+const flT=new THREE.CanvasTexture(fc);const flM=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshBasicMaterial({map:flT,transparent:true,opacity:0,depthWrite:false}));flM.rotation.x=-Math.PI/2;flM.position.y=.0004;scene.add(flM);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.118,.124,96),new THREE.MeshBasicMaterial({color:0x19D3C5,transparent:true,opacity:0,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
+const S={k:.001,wire:0,A:0,E:.06,rotY:-1.2,az:0,el:.1,d:2.4,tx:0,ty:.0657,tz:0,lift:0,sc:1,floorA:0,shA:0,pulse:0,ringS:0,ringA:0,vx:0,vy:0};
+function renderAt(){
+ grp.position.y=.0657+S.lift;grp.rotation.y=S.rotY;const s=S.sc*(1+.04*S.pulse);grp.scale.set(s,s,s);
+ mesh.scale.z=Math.max(S.k,.001);wire.scale.z=Math.max(S.k,.001);
+ mat.opacity=S.A;mat.emissiveIntensity=S.E+.5*S.pulse;wmat.opacity=S.wire*S.A;
+ shM.material.opacity=S.shA;flM.material.opacity=S.floorA;ring.material.opacity=S.ringA;ring.scale.set(S.ringS,S.ringS,S.ringS);
+ const ce=Math.cos(S.el);cam.position.set(S.tx+S.d*Math.sin(S.az)*ce,S.ty+S.d*Math.sin(S.el),S.tz+S.d*Math.cos(S.az)*ce);cam.lookAt(S.tx,S.ty,S.tz);
+ cam.setViewOffset(1080,1920,S.vx,S.vy,1080,1920);cam.updateProjectionMatrix();
+ renderer.render(scene,cam);}
+const img=new Image();window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.shoe=new Promise(res=>{img.onload=()=>{tex.image=img;tex.needsUpdate=true;renderAt();res()};img.src="assets/shoe_tex.jpg"});
+// ---------- subtítulos
+const sbx=document.querySelector("#subs");SUBS.forEach((c,i)=>{const d=document.createElement("div");d.className="sb";d.id="sb"+i;d.innerHTML=c.w.map((w,j)=>j===c.k?"<b>"+w+"</b>":w).join(" ");sbx.appendChild(d);tl.fromTo(d,{opacity:0},{opacity:1,duration:.06,immediateRender:false},c.s);tl.fromTo(d,{opacity:1},{opacity:0,duration:.06,immediateRender:false},c.e-.02);});
+tl.fromTo("#win",{opacity:1},{opacity:0,duration:.9},0);
+const t=i=>T[i];
+// ===== P0 gancho: suspenso, el zapato emerge de la oscuridad
+tl.to(S,{A:1,duration:1.6,ease:"power2.out"},.2);
+tl.to(S,{E:.45,duration:2.4,ease:"power1.inOut"},.6);
+tl.to(S,{rotY:-.35,duration:t(1)-.2,ease:"sine.inOut"},.2);
+tl.to(S,{d:1.55,el:.16,duration:t(1)-.2,ease:"power1.inOut"},.2);
+for(let k=0;k<5;k++){const b=.6+k*.9;if(b<t(1)-.6){tl.to(S,{pulse:1,duration:.12,ease:"power2.out"},b);tl.to(S,{pulse:0,duration:.5,ease:"power2.in"},b+.12);}}
+// ===== P1 foto
+tl.to(S,{A:0,duration:.35},t(1)-.4);
+tl.fromTo("#foto",{opacity:0,y:140,scale:.92},{opacity:1,y:0,scale:1,duration:.6,ease:"power3.out",immediateRender:false},t(1)+.1);
+tl.fromTo("#cFoto",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},t(1)+.9);
+// ===== P2 escaneo y construcción
+tl.to("#cFoto",{opacity:0,duration:.25},t(2)-.1);
+tl.fromTo("#scan",{opacity:1,y:0},{y:424,duration:.9,ease:"none",immediateRender:false},t(2)+.2);
+tl.to("#scan",{y:0,duration:.8,ease:"none"},t(2)+1.1);tl.to("#scan",{opacity:0,duration:.2},t(2)+1.9);
+tl.set(S,{rotY:0,az:0,el:0,d:1.55,k:.001,E:.95,wire:.9},t(2)+1.2);
+tl.fromTo(S,{A:0},{A:1,duration:.3,immediateRender:false},t(2)+1.2);
+tl.to("#foto",{opacity:0,duration:.4},t(2)+1.5);
+tl.fromTo("#cBuild",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},t(2)+1.4);
+for(let p=0;p<=20;p++)tl.set("#pct",{innerText:Math.round(p*5)+"%"},t(2)+1.6+p*.075);
+tl.to(S,{k:1,duration:1.5,ease:"power2.inOut"},t(2)+1.6);
+tl.to(S,{az:.75,el:.14,rotY:.3,duration:1.7,ease:"power2.inOut"},t(2)+1.6);
+tl.to(S,{wire:0,E:.5,duration:.8},t(2)+3.0);
+tl.to("#cBuild",{opacity:0,duration:.25},t(3)-.15);
+// ===== P3 detalles
+tl.to(S,{d:.85,tx:-.1,ty:.045,tz:0,az:.45,el:.1,rotY:.05,duration:.9,ease:"power2.inOut"},t(3)+.1);
+tl.fromTo("#d1",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},t(3)+.6);
+tl.to("#d1",{opacity:0,duration:.2},t(3)+1.2);
+tl.to(S,{tx:.04,ty:.075,tz:.03,d:.85,az:-.45,rotY:.05,duration:.8,ease:"power2.inOut"},t(3)+1.1);
+tl.fromTo("#d2",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},t(3)+1.7);
+tl.to("#d2",{opacity:0,duration:.2},t(3)+2.2);
+tl.to(S,{tx:.07,ty:.1,tz:.02,d:.8,az:-.2,el:.2,rotY:.0,duration:.8,ease:"power2.inOut"},t(3)+2.1);
+tl.fromTo("#d3",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false},t(3)+2.6);
+// ===== P4 cámara / AR
+tl.to("#d3",{opacity:0,duration:.2},t(4)-.25);
+tl.to("#arbg",{opacity:1,duration:.7},t(4)+.1);tl.to(".bgg",{opacity:0,duration:.7},t(4)+.1);
+tl.to(S,{tx:0,ty:.05,tz:0,d:1.3,az:0,el:.42,rotY:-.5,sc:1,duration:.9,ease:"power2.inOut"},t(4)+.1);
+["#k1","#k2","#k3","#k4"].forEach((k,i)=>tl.fromTo(k,{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.35,ease:"back.out(2)",immediateRender:false,transformOrigin:"50% 50%"},t(4)+.4+i*.08));
+tl.fromTo("#cAR",{opacity:0,y:-16},{opacity:1,y:0,duration:.4,immediateRender:false},t(4)+.7);
+tl.to(S,{floorA:.9,duration:.6},t(4)+.8);
+tl.fromTo(S,{ringS:.2,ringA:.9},{ringS:3.2,ringA:0,duration:1.0,ease:"power1.out",immediateRender:false},t(4)+.9);
+tl.to(S,{shA:.8,duration:.5},t(4)+.9);
+// ===== P5 lo gira y lo acerca
+tl.to("#cAR",{opacity:0,duration:.25},t(5)-.05);
+tl.fromTo("#hand",{opacity:0,x:760,y:1250},{opacity:1,x:640,y:1180,duration:.4,immediateRender:false},t(5)+.1);
+tl.to("#hand",{x:300,duration:1.0,ease:"power1.inOut"},t(5)+.5);tl.to("#hand",{x:640,duration:1.0,ease:"power1.inOut"},t(5)+1.5);
+tl.to(S,{rotY:5.9,duration:2.2,ease:"power1.inOut"},t(5)+.4);
+tl.to(S,{d:.75,el:.3,duration:1.2,ease:"power2.inOut"},t(5)+.6);
+tl.to(S,{d:1.2,el:.45,duration:1.0,ease:"power2.inOut"},t(5)+1.9);
+tl.to("#hand",{opacity:0,duration:.3},t(6)-.2);
+// ===== P6 piso, tamaño real: cae y se apoya
+tl.fromTo(S,{lift:.14},{lift:0,duration:.5,ease:"bounce.out",immediateRender:false},t(6)+.2);
+tl.fromTo(S,{ringS:.2,ringA:.9},{ringS:3.4,ringA:0,duration:1.0,ease:"power1.out",immediateRender:false},t(6)+.6);
+tl.to(S,{rotY:6.283-.5+.2,d:1.45,el:.35,duration:1.8,ease:"power2.inOut"},t(6)+.1);
+tl.fromTo("#cReal",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(2)",immediateRender:false},t(6)+1.0);
+// ===== P7 sorpresa
+tl.to("#cReal",{opacity:0,duration:.25},t(7)-.05);
+tl.to(S,{vy:300,duration:.8,ease:"power2.inOut"},t(7));
+tl.to("#arbg",{y:-100,duration:.8,ease:"power2.inOut"},t(7));
+tl.fromTo("#per",{opacity:0,y:160},{opacity:1,y:0,duration:.5,ease:"back.out(1.6)",immediateRender:false},t(7)+.1);
+tl.to("#pe1,#pe2",{attr:{rx:13,ry:17},duration:.2},t(7)+.9);
+tl.to("#pM",{attr:{rx:14,ry:18,cy:140},duration:.2},t(7)+.9);
+tl.to("#pB",{y:-40,duration:.18,yoyo:true,repeat:3,ease:"power2.out"},t(7)+1.0);
+tl.to("#pArm",{rotation:-12,transformOrigin:"160px 250px",duration:.3},t(7)+.9);
+["#s1","#s2","#s3","#s4"].forEach((s,i)=>{tl.fromTo(s,{opacity:0,scale:.2,rotation:0},{opacity:1,scale:1,rotation:90,duration:.5,ease:"back.out(2.4)",immediateRender:false,transformOrigin:"50% 50%"},t(7)+.9+i*.15);tl.to(s,{opacity:0,duration:.3},t(7)+1.9+i*.1);});
+tl.to(S,{rotY:6.283+.8,duration:2.2,ease:"sine.inOut"},t(7)+.2);
+// ===== P8 cierre
+tl.to("#ov",{opacity:1,duration:.6},t(8));
+tl.set("#sCta",{opacity:1},t(8)+.2);
+tl.fromTo("#logo",{scale:0,rotation:-120,transformOrigin:"50% 50%"},{scale:1,rotation:0,duration:.8,ease:"back.out(1.8)",immediateRender:false},t(8)+.3);
+tl.fromTo("#bn",{y:60,opacity:0},{y:0,opacity:1,duration:.5,immediateRender:false},t(8)+.8);
+tl.fromTo("#cw",{scale:.3,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.6,ease:"back.out(2)",immediateRender:false},t(8)+1.3);
+"ZAPATOS".split("").forEach((c,k)=>tl.set("#cm",{innerText:"ZAPATOS".slice(0,k+1)},t(8)+2.2+k*.12));
+tl.fromTo("#hrt",{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(3)",immediateRender:false},t(8)+3.2);
+tl.to("#logo",{y:-10,duration:.9,yoyo:true,repeat:4,ease:"sine.inOut"},t(8)+1.2);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+window.addEventListener("hf-seek",e=>{tl.time(e.detail.time);renderAt();});
+renderAt();
+</script></div></div></body></html>

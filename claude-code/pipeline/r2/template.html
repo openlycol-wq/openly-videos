@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:"Inter";src:url(assets/inter-latin-700-normal.woff2) format("woff2");font-weight:700;}
+@font-face{font-family:"Inter";src:url(assets/inter-latin-900-normal.woff2) format("woff2");font-weight:900;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0D12}
+#root{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Inter",sans-serif;color:#fff;background:#0A0D12}
+#anim{position:absolute;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.bgg{position:absolute;left:-600px;top:-600px;width:2280px;height:3120px;background:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px) 0 0/90px 90px,radial-gradient(ellipse at 50% 90%,rgba(47,107,255,.35),transparent 55%)}
+.pan{position:absolute;left:60px;width:960px;height:440px;border-radius:44px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#pA{top:500px;background:#2a1216;border:6px solid #ef4444}
+#pB{top:1010px;background:#0f2a1d;border:6px solid #22c55e}
+.lab{position:absolute;left:28px;top:20px;font-size:34px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:12px}
+#pA .lab{color:#ff8a8a}#pB .lab{color:#6ee7a0}
+.scr{position:absolute;left:250px;top:76px;width:680px;height:340px;border-radius:30px;background:#fff;color:#0A0D12;overflow:hidden;opacity:0}
+.av{position:absolute;left:20px;top:100px;width:210px;height:330px}
+#sw{position:absolute;left:720px;top:900px;width:300px;height:200px;z-index:6;display:flex;align-items:center;justify-content:center}
+#swc{width:176px;height:176px;border-radius:50%;background:#fff;color:#0A0D12;box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid #FFB020;opacity:0}
+#swt{font-size:50px;font-weight:900;letter-spacing:-2px;line-height:1}
+#swl{font-size:20px;font-weight:900;color:#667;letter-spacing:2px}
+#subs{position:absolute;left:0;right:0;top:262px;height:200px;z-index:20;text-align:center}
+.sb{position:absolute;left:50px;right:50px;top:0;font-size:76px;font-weight:900;line-height:1.1;letter-spacing:-2px;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.sb b{background:#FFB020;color:#2a1600;padding:0 16px;border-radius:18px;text-shadow:none;display:inline-block}
+.tagx{position:absolute;left:0;right:0;text-align:center;opacity:0;z-index:7}
+.tagx span{display:inline-block;background:rgba(10,13,18,.85);border:3px solid #FFB020;color:#FFB020;font-weight:900;font-size:30px;letter-spacing:2px;padding:12px 26px;border-radius:999px}
+.msg{position:absolute;left:20px;right:20px;border-radius:22px;padding:14px 22px;font-size:32px;font-weight:700;background:#eef1f6;color:#223}
+.msg.me{background:#d9fdd3;display:flex;align-items:center;gap:16px;font-weight:900}
+.itm{position:absolute;top:96px;width:196px;height:170px;border-radius:26px;background:#f3f6fb;border:5px solid #e0e6f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:900}
+.ck{position:absolute;right:10px;top:8px;opacity:0}
+.stp{position:absolute;top:130px;width:190px;text-align:center;font-size:28px;font-weight:900}
+.stp .dot{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:#e0e6f0;display:flex;align-items:center;justify-content:center}
+#ov{position:absolute;inset:0;background:rgba(7,9,13,.82);backdrop-filter:blur(14px);opacity:0;z-index:10}
+.sc{position:absolute;inset:0;z-index:12;opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;letter-spacing:-4px}
+.gt{background:linear-gradient(135deg,#2F6BFF,#19D3C5);-webkit-background-clip:text;color:transparent}
+#win{position:absolute;inset:0;background:#0A0D12;z-index:30;opacity:1}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__MAIN__" data-width="1080" data-height="1920">
+<div id="anim" class="clip" data-start="0" data-duration="__MAIN__" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-ignore>
+<div id="world"><div class="bgg"></div>
+<div class="tagx" id="tg0" style="top:445px"><span>ESCENA DE EJEMPLO · EL MISMO PEDIDO</span></div>
+<div class="pan" id="pA"><div class="lab">{{i:phone-missed:40:#ff8a8a}}RESTAURANTE 1 · SIN WEB</div>
+ <svg class="av" id="avA" viewBox="0 0 210 330"><g id="aB"><rect x="45" y="150" width="120" height="180" rx="46" fill="#8e5bd9"/><circle cx="105" cy="100" r="58" fill="#f1c9a5"/><path d="M47 98 A58 58 0 0 1 163 98 Q130 62 105 64 Q70 62 47 98Z" fill="#5b2a86"/><g id="aE"><ellipse cx="85" cy="104" rx="8" ry="10" fill="#17181c"/><ellipse cx="125" cy="104" rx="8" ry="10" fill="#17181c"/></g><path id="aM" d="M86 138 Q105 126 124 138" stroke="#17181c" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="150" y="170" width="26" height="120" rx="13" fill="#8e5bd9"/><rect x="146" y="150" width="34" height="56" rx="10" fill="#111"/></g></svg>
+ <div class="scr" id="aCall"><div style="height:100%;background:#17181f;color:#fff;text-align:center"><div style="padding-top:34px;font-size:34px;font-weight:700;color:#9aa">Restaurante 1</div><div id="ring" style="margin:26px auto 14px;width:130px;height:130px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center">{{i:phone-call:70:#ffffff}}</div><div id="callt" style="font-size:44px;font-weight:900">Llamando…</div><div id="callx" style="position:absolute;left:0;right:0;bottom:22px;font-size:40px;font-weight:900;color:#ff6b6b;opacity:0">Sin respuesta</div></div></div>
+ <div class="scr" id="aChat"><div style="height:74px;background:#128C7E;color:#fff;display:flex;align-items:center;padding:0 26px;font-size:34px;font-weight:900;gap:14px">WhatsApp · Restaurante 1</div><div style="position:absolute;left:0;right:0;top:74px;bottom:0;overflow:hidden"><div id="chl" style="position:absolute;left:0;right:0;top:0;height:900px">
+  <div class="msg me" id="m0" style="top:18px;width:420px;left:240px;opacity:0">{{i:play:34:#128C7E}}Mi pedido · 0:15</div>
+  <div class="msg" style="top:100px;width:360px;opacity:0" id="m1">¿Hay mesa hoy?</div>
+  <div class="msg" style="top:178px;width:300px;opacity:0" id="m2">Precio?</div>
+  <div class="msg" style="top:256px;width:420px;opacity:0" id="m3">Audio · 0:40</div>
+  <div class="msg" style="top:334px;width:380px;opacity:0" id="m4">¿Abren hoy?</div>
+  <div class="msg" style="top:412px;width:300px;opacity:0" id="m5">Hola??</div>
+  <div class="msg" style="top:490px;width:420px;opacity:0" id="m6">Audio · 0:22</div>
+  <div class="msg" style="top:568px;width:360px;opacity:0" id="m7">¿Domicilio?</div>
+  <div class="msg" style="top:646px;width:300px;opacity:0" id="m8">Buenas</div></div></div>
+  <div id="bdg" style="position:absolute;right:24px;top:92px;background:#ef4444;color:#fff;font-size:34px;font-weight:900;border-radius:999px;padding:6px 20px;opacity:0">99+</div></div>
+ <div class="tagx" id="stA" style="left:250px;right:auto;width:680px;top:352px;z-index:8"><span style="background:#ef4444;color:#fff;border-color:#ef4444;font-size:32px">SIN RESPUESTA</span></div>
+</div>
+<div class="pan" id="pB"><div class="lab">{{i:circle-check:40:#6ee7a0}}RESTAURANTE 2 · CON WEB</div>
+ <svg class="av" id="avB" viewBox="0 0 210 330"><g id="bB"><rect x="45" y="150" width="120" height="180" rx="46" fill="#2fb36a"/><circle cx="105" cy="100" r="58" fill="#d9a077"/><path d="M47 100 A58 58 0 0 1 163 100 Q130 56 105 58 Q70 56 47 100Z" fill="#2a1a10"/><g id="bE"><ellipse cx="85" cy="104" rx="8" ry="10" fill="#17181c"/><ellipse cx="125" cy="104" rx="8" ry="10" fill="#17181c"/></g><path id="bM" d="M84 128 Q105 150 126 128" stroke="#17181c" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="150" y="170" width="26" height="120" rx="13" fill="#2fb36a"/><rect x="146" y="150" width="34" height="56" rx="10" fill="#111"/></g></svg>
+ <div class="scr" id="bWeb"><div style="height:64px;background:#eef1f6;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:26px;font-weight:700;color:#667"><i style="width:18px;height:18px;border-radius:50%;background:#ef4444"></i><i style="width:18px;height:18px;border-radius:50%;background:#f59e0b"></i><i style="width:18px;height:18px;border-radius:50%;background:#22c55e"></i><span style="margin-left:16px">restaurante-2.com</span></div>
+  <div class="itm" style="left:22px" id="i1">{{i:pizza:64:#E5432D}}Pizza<span class="ck" id="c1">{{i:circle-check:44:#16a34a}}</span></div>
+  <div class="itm" style="left:242px" id="i2">{{i:cup-soda:64:#2F6BFF}}Limonada<span class="ck" id="c2">{{i:circle-check:44:#16a34a}}</span></div>
+  <div class="itm" style="left:462px" id="i3">{{i:cake-slice:64:#d97706}}Postre<span class="ck" id="c3">{{i:circle-check:44:#16a34a}}</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#0A0D12;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:36px;font-weight:900"><span>Total</span><span id="tot">$ 0</span></div>
+  <div id="cur" style="position:absolute;left:120px;top:300px;opacity:0;z-index:4">{{i:mouse-pointer-2:60:#0A0D12}}</div></div>
+ <div class="scr" id="bStat"><div style="height:74px;background:#0A0D12;color:#fff;display:flex;align-items:center;padding:0 26px;gap:14px;font-size:34px;font-weight:900">{{i:receipt:40:#FFB020}}Pedido de ejemplo · en cocina</div>
+  <div class="stp" style="left:12px"><div class="dot" id="d1">{{i:check:56:#ffffff}}</div>Recibido</div>
+  <div class="stp" style="left:244px"><div class="dot" id="d2">{{i:chef-hat:56:#ffffff}}</div>En preparación</div>
+  <div class="stp" style="left:476px"><div class="dot" id="d3">{{i:circle-check:56:#ffffff}}</div>Listo</div>
+  <div style="position:absolute;left:80px;right:80px;top:174px;height:10px;background:#e0e6f0;border-radius:6px;z-index:-1"></div></div>
+ <div class="tagx" id="stB" style="left:250px;right:auto;width:680px;top:352px;z-index:8"><span style="background:#16a34a;color:#fff;border-color:#16a34a;font-size:32px">EN PREPARACIÓN</span></div>
+</div>
+<div id="sw"><div id="swc"><div id="swt">0:00</div><div id="swl">TIEMPO</div></div></div>
+</div>
+<div id="subs"></div>
+<div id="ov"></div>
+<div class="sc" id="sCta">
+ <svg id="logo" viewBox="0 0 200 200" style="position:absolute;left:390px;top:470px;width:300px;height:300px"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#19D3C5"/></linearGradient></defs><path d="M100 12 L176 56 L176 144 L100 188 L24 144 L24 56Z" fill="url(#lg)"/><circle cx="100" cy="100" r="42" fill="none" stroke="#fff" stroke-width="16"/></svg>
+ <div class="big" id="bn" style="top:780px;font-size:100px">Openly</div>
+ <div class="tagx" id="tg9" style="top:930px;opacity:1"><span>ESCENA DE EJEMPLO</span></div>
+ <div class="big gt" id="cw" style="top:985px;font-size:190px">DUELO</div>
+ <div style="position:absolute;left:70px;right:70px;top:1250px;background:#fff;border-radius:44px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#0A0D12">
+  <div style="display:flex;gap:24px;align-items:center"><div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#2F6BFF,#19D3C5)"></div><div style="font-size:34px;font-weight:900">tu_restaurante <span style="font-weight:700;color:#667">· ahora</span></div></div>
+  <div id="cm" style="font-size:64px;font-weight:900;margin:16px 0 4px;min-height:80px"></div>
+  <div style="display:flex;justify-content:flex-end;font-size:32px"><span id="hrt" style="opacity:0">{{i:heart:60:#ef4444}}</span></div></div></div>
+<div id="win"></div>
+<script>
+const T=__T__,MAIN=__MAIN__,SUBS=__SUBS__;
+const tl=gsap.timeline({paused:true});const $=s=>document.querySelector(s);
+const sbx=$("#subs");SUBS.forEach((c,i)=>{const d=document.createElement("div");d.className="sb";d.id="sb"+i;d.innerHTML=c.w.map((w,j)=>j===c.k?"<b>"+w+"</b>":w).join(" ");sbx.appendChild(d);tl.fromTo(d,{opacity:0},{opacity:1,duration:.06,immediateRender:false},c.s);tl.fromTo(d,{opacity:1},{opacity:0,duration:.06,immediateRender:false},c.e-.02);});
+gsap.set("#world",{transformOrigin:"0px 0px",x:0,y:0,scale:1});
+const camTo=(t,fx,fy,s,d=.9)=>tl.to("#world",{x:540-fx*s,y:500-500*s,scale:s,duration:d,ease:"power2.inOut"},t);
+tl.fromTo("#win",{opacity:1},{opacity:0,duration:.6},0);
+// aliento y parpadeo
+tl.to(["#aB","#bB"],{y:-6,duration:.9,yoyo:true,repeat:Math.ceil(MAIN/.9),ease:"sine.inOut"},0);
+for(let t=1.2;t<MAIN;t+=2.4){tl.to("#aE",{scaleY:.1,duration:.07,yoyo:true,repeat:1,transformOrigin:"50% 50%"},t);tl.to("#bE",{scaleY:.1,duration:.07,yoyo:true,repeat:1,transformOrigin:"50% 50%"},t+.7);}
+gsap.set(["#aE","#bE"],{transformOrigin:"50% 50%"});
+// F0 apertura
+tl.fromTo("#pA",{x:-1100,opacity:0},{x:0,opacity:1,duration:.7,ease:"power3.out",immediateRender:false},.35);
+tl.fromTo("#pB",{x:1100,opacity:0},{x:0,opacity:1,duration:.7,ease:"power3.out",immediateRender:false},.5);
+tl.fromTo("#swc",{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,ease:"back.out(2)",immediateRender:false},1.1);
+tl.fromTo("#tg0",{opacity:0,y:-20},{opacity:1,y:0,duration:.5,ease:"back.out(1.6)",immediateRender:false},.7);
+tl.to("#tg0",{opacity:0,duration:.3},T[1]-.3);
+// cronómetro
+const t0=T[1],t1=T[6]+3.2;for(let s=0;s<=Math.floor(t1-t0);s++){tl.set("#swt",{innerText:"0:"+String(s).padStart(2,"0")},t0+s);}
+// F1 llamada en A
+camTo(T[1]-.1,540,0,1.0,.8);
+tl.fromTo("#aCall",{opacity:0,y:40},{opacity:1,y:0,duration:.4,immediateRender:false},T[1]+.1);
+tl.to("#ring",{scale:1.18,duration:.35,yoyo:true,repeat:7,ease:"sine.inOut",transformOrigin:"50% 50%"},T[1]+.5);
+tl.to("#ring",{rotation:14,duration:.08,yoyo:true,repeat:15,ease:"none",transformOrigin:"50% 50%"},T[1]+.5);
+tl.to("#aM",{attr:{d:"M86 140 Q105 122 124 140"},duration:.3},T[1]+1.6);
+const d1=T[2]-T[1];
+tl.to("#callt",{opacity:0,duration:.2},T[2]-.9);tl.to("#callx",{opacity:1,duration:.3},T[2]-.8);
+tl.to("#ring",{backgroundColor:"#ef4444",duration:.3},T[2]-.8);
+// F2 audio y chat
+tl.to("#aCall",{opacity:0,y:-30,duration:.3},T[2]+.05);
+tl.fromTo("#aChat",{opacity:0,y:40},{opacity:1,y:0,duration:.4,immediateRender:false},T[2]+.15);
+tl.fromTo("#m0",{opacity:0,x:60},{opacity:1,x:0,duration:.4,immediateRender:false},T[2]+.6);
+const dd=Math.max(.4,(T[3]-T[2]-1.6)/8);
+for(let k=1;k<=8;k++){tl.fromTo("#m"+k,{opacity:0,x:-60},{opacity:1,x:0,duration:.25,immediateRender:false},T[2]+1.1+k*dd);tl.to("#chl",{y:-78*k,duration:.3,ease:"power2.out"},T[2]+1.1+k*dd+.05);}
+tl.fromTo("#bdg",{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(2.4)",immediateRender:false,transformOrigin:"50% 50%"},T[2]+1.6);
+tl.fromTo("#stA",{opacity:0,y:10},{opacity:1,y:0,duration:.4,immediateRender:false},T[3]-.9);
+// F3 web en B
+camTo(T[3]-.1,540,0,1.0,.9);
+tl.to("#stA",{opacity:.0,duration:.2},T[3]);
+tl.fromTo("#bWeb",{opacity:0,y:40},{opacity:1,y:0,duration:.4,immediateRender:false},T[3]+.15);
+tl.fromTo("#cur",{opacity:0,x:0,y:0},{opacity:1,duration:.3,immediateRender:false},T[3]+.5);
+const cx=[[120,180],[340,180],[560,180]];
+const dm=Math.max(.5,(T[4]-T[3]-.9)/3);
+cx.forEach((p,i)=>{const a=T[3]+.7+i*dm*.9;tl.to("#cur",{x:p[0]-120,y:p[1]-300,duration:.35,ease:"power2.inOut"},a);tl.to("#cur",{scale:.8,duration:.08,yoyo:true,repeat:1,transformOrigin:"0 0"},a+.4);tl.fromTo("#c"+(i+1),{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:"back.out(3)",immediateRender:false,transformOrigin:"50% 50%"},a+.45);tl.to("#i"+(i+1),{borderColor:"#22c55e",duration:.2},a+.45);});
+tl.to("#bM",{attr:{d:"M82 126 Q105 156 128 126"},duration:.3},T[3]+1.0);
+// F4 total
+const tv=["$ 12.000","$ 20.000","$ 28.000","$ 38.000"];
+tv.forEach((v,i)=>tl.set("#tot",{innerText:v},T[4]+.1+i*.35));
+tl.fromTo("#tot",{scale:1},{scale:1.25,duration:.2,yoyo:true,repeat:1,transformOrigin:"100% 50%"},T[4]+1.2);
+// F5 estado
+tl.to("#bWeb",{opacity:0,y:-30,duration:.3},T[5]);
+tl.fromTo("#bStat",{opacity:0,y:40},{opacity:1,y:0,duration:.4,immediateRender:false},T[5]+.2);
+tl.to("#d1",{backgroundColor:"#16a34a",duration:.3},T[5]+.7);
+tl.to("#d2",{backgroundColor:"#f59e0b",duration:.3},T[5]+1.5);
+tl.to("#d2",{scale:1.15,duration:.4,yoyo:true,repeat:5,transformOrigin:"50% 50%",ease:"sine.inOut"},T[5]+1.5);
+// F6 resultado
+camTo(T[6]-.1,540,0,1.0,.8);
+tl.fromTo("#stB",{opacity:0,y:10},{opacity:1,y:0,duration:.4,immediateRender:false},T[6]+.2);
+tl.fromTo("#stA",{opacity:0,y:10},{opacity:1,y:0,duration:.4,immediateRender:false},T[6]+1.6);
+tl.to("#pA",{opacity:.55,duration:.6},T[6]+1.6);
+tl.to("#pB",{borderColor:"#bbf7d0",duration:.4,yoyo:true,repeat:5},T[6]+.6);
+tl.to("#bM",{attr:{d:"M78 124 Q105 164 132 124"},duration:.3},T[6]+.4);
+tl.to("#aM",{attr:{d:"M86 142 Q105 120 124 142"},duration:.3},T[6]+1.6);
+// F7 cierre
+tl.to("#ov",{opacity:1,duration:.6},T[7]);
+tl.set("#sCta",{opacity:1},T[7]+.2);
+tl.fromTo("#logo",{scale:0,rotation:-120,transformOrigin:"50% 50%"},{scale:1,rotation:0,duration:.8,ease:"back.out(1.8)",immediateRender:false},T[7]+.3);
+tl.fromTo("#bn",{y:60,opacity:0},{y:0,opacity:1,duration:.5,immediateRender:false},T[7]+.8);
+tl.fromTo("#tg9",{opacity:0},{opacity:1,duration:.4,immediateRender:false},T[7]+1.1);
+tl.fromTo("#cw",{scale:.3,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.6,ease:"back.out(2)",immediateRender:false},T[7]+1.3);
+"DUELO".split("").forEach((c,k)=>tl.set("#cm",{innerText:"DUELO".slice(0,k+1)},T[7]+2.2+k*.14));
+tl.fromTo("#hrt",{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(3)",immediateRender:false},T[7]+3.1);
+tl.to("#logo",{y:-10,duration:.9,yoyo:true,repeat:4,ease:"sine.inOut"},T[7]+1.2);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></div></div></body></html>
